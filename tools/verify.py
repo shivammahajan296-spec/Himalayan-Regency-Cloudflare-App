@@ -7,4 +7,5 @@ html=(root/'public/index.html').read_text()
 for term in ['Day Book','Pending Rooms','Car Rounds','Import Data','monthly-hisaab.js','/api/','authLayer']:
  assert term in html,term
 assert 'monthlyHisaab' in (root/'src/worker.js').read_text()
+assert 'monthlyHisaabCashInHand' in (root/'src/worker.js').read_text()
 print('OK: SQLite starter and app frontend checks passed')

@@ -15,7 +15,7 @@ async function validSession(request, env) {
   return (await hmac(env.SESSION_SECRET,match[1]))===match[2];
 }
 const baseCookie='Path=/; HttpOnly; Secure; SameSite=Lax';
-const defaultState={opening:0,entries:[],pending:[],cars:[],paymentRecords:[],paymentSheetTotals:{},monthlyHisaab:{}};
+const defaultState={opening:0,entries:[],pending:[],cars:[],paymentRecords:[],paymentSheetTotals:{},monthlyHisaab:{},monthlyHisaabCashInHand:{}};
 function validateState(v) {
   if(!v||typeof v!=='object'||Array.isArray(v))throw Error('State must be an object');
   if(!Number.isFinite(v.opening)||Math.abs(v.opening)>1e12)throw Error('Invalid opening balance');
@@ -44,6 +44,10 @@ function validateState(v) {
         seen.add(item.id);
       }
     }
+  }
+  if(v.monthlyHisaabCashInHand!==undefined) {
+    if(!v.monthlyHisaabCashInHand||typeof v.monthlyHisaabCashInHand!=='object'||Array.isArray(v.monthlyHisaabCashInHand)||Object.keys(v.monthlyHisaabCashInHand).length>1200)throw Error('Invalid monthly Hisaab cash in hand');
+    for(const [period,amount] of Object.entries(v.monthlyHisaabCashInHand))if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)||!Number.isFinite(amount)||amount<0||amount>1e12)throw Error('Invalid monthly Hisaab cash in hand');
   }
   for(const kind of ['entries','pending','cars']) {
     if(!Array.isArray(v[kind]) || v[kind].length>100000)throw Error('Invalid '+kind);
