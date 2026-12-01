@@ -8,4 +8,5 @@ for term in ['Day Book','Pending Rooms','Car Rounds','Import Data','monthly-hisa
  assert term in html,term
 assert 'monthlyHisaab' in (root/'src/worker.js').read_text()
 assert 'monthlyHisaabCashInHand' in (root/'src/worker.js').read_text()
+assert 'Print Final Hisaab' in (root/'public/monthly-hisaab.js').read_text()
 print('OK: SQLite starter and app frontend checks passed')
