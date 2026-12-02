@@ -6,8 +6,9 @@ assert row and json.loads(row[0])=={'opening':0,'entries':[],'pending':[],'cars'
 html=(root/'public/index.html').read_text()
 for term in ['Day Book','Pending Rooms','Car Rounds','Import Data','monthly-hisaab.js','/api/','authLayer']:
  assert term in html,term
-for term in ['paymentPeriodMonth','paymentPeriodYear','Accounting month','selectedPaymentPeriod']:
+for term in ['paymentPeriodMonth','paymentPeriodYear','Accounting month','selectedPaymentPeriod','Print Summary','printPaymentSummary','printPaymentReport']:
  assert term in html,term
+assert (root/'public/payment-print.css').exists()
 assert 'monthlyHisaab' in (root/'src/worker.js').read_text()
 assert 'monthlyHisaabCashInHand' in (root/'src/worker.js').read_text()
 assert 'Print Final Hisaab' in (root/'public/monthly-hisaab.js').read_text()
