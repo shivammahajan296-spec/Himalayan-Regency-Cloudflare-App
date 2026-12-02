@@ -84,6 +84,8 @@
   .payment-detail-head .muted, #paymentHistoryMeta { font-size: 13px; }
   .payment-detail-total { font-size: 24px; margin-top: 10px; }
   .payment-history-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .payment-period-controls { width: 100%; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
+  .payment-period-range { max-width: 100%; border-radius: 10px; line-height: 1.35; }
   .account-split { grid-template-columns: minmax(0, 1fr); }
   .account-split-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .account-split-item span { font-size: 14px; }
