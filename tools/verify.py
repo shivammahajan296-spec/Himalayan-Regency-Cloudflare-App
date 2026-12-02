@@ -9,6 +9,9 @@ for term in ['Day Book','Pending Rooms','Car Rounds','Import Data','monthly-hisa
 for term in ['paymentPeriodMonth','paymentPeriodYear','Accounting month','selectedPaymentPeriod','Print Summary','printPaymentSummary','printPaymentReport']:
  assert term in html,term
 assert (root/'public/payment-print.css').exists()
+for term in ['Print Financial Summary','printFinancialSummary','printFinancialReport']:
+ assert term in html,term
+assert (root/'public/financial-summary-print.css').exists()
 assert 'monthlyHisaab' in (root/'src/worker.js').read_text()
 assert 'monthlyHisaabCashInHand' in (root/'src/worker.js').read_text()
 assert 'Print Final Hisaab' in (root/'public/monthly-hisaab.js').read_text()
